@@ -20,15 +20,39 @@ def get_engine():
  
  
 def check_connection() -> bool:
-    """Used by GET /health to verify the DB is actually reachable, not
-    just that the FastAPI process is alive. A crashed/unreachable DB
-    should surface as an unhealthy service, not a silent 200."""
+    """Check database connectivity and measure connection/query timings."""
+    import time
+
     try:
-        with get_engine().connect() as conn:
+        engine = get_engine()
+
+        start = time.perf_counter()
+        conn = engine.connect()
+        connection_ms = (time.perf_counter() - start) * 1000
+
+        try:
+            start = time.perf_counter()
             conn.execute(text("SELECT 1"))
+            query_ms = (time.perf_counter() - start) * 1000
+        finally:
+            conn.close()
+
+        logger.info(
+            "database health check timing",
+            extra={
+                "connection_ms": round(connection_ms, 2),
+                "query_ms": round(query_ms, 2),
+            },
+        )
         return True
-    except Exception:  # noqa: BLE001 -- deliberate: any failure here means "not healthy", the specific exception type doesn't change the health-check outcome
+
+    except Exception as e:
+        logger.error(
+            "database health check failed",
+            extra={"error": str(e)},
+        )
         return False
+
  
  
 def init_db():
