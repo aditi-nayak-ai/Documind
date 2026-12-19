@@ -1,8 +1,9 @@
 from sqlalchemy import create_engine, text
- 
+from sqlalchemy.exc import SQLAlchemyError
+
 from app.config import settings
 from app.logging_config import setup_logging
- 
+
 logger = setup_logging("documind")
  
 _engine = None
@@ -46,7 +47,7 @@ def check_connection() -> bool:
         )
         return True
 
-    except Exception as e:
+    except SQLAlchemyError as e:
         logger.error(
             "database health check failed",
             extra={"error": str(e)},

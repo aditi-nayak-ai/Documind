@@ -33,3 +33,10 @@ Thumbs.db
 
 # Docker
 *.override.yml
+
+# Test and lint artifacts
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ruff_cache/

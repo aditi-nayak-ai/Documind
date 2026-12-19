@@ -13,10 +13,8 @@ Covers four independent fixes:
  
 import time
 import uuid
- 
+
 import pytest
-from fastapi.testclient import TestClient
- 
 from app import database
 from app.api import app, chat
 from app.auth import (
@@ -26,7 +24,8 @@ from app.auth import (
     verify_password,
 )
 from app.config import validate_settings_or_raise
- 
+from fastapi.testclient import TestClient
+
 # ---- config validation ------------------------------------------------------
  
  
