@@ -126,16 +126,22 @@ VITE_BACKEND_URL= https://documind-ctcn.onrender.com/
 
 ## API endpoints
 
-| Method | Endpoint | Auth required | Description |
+## API Endpoints
+
+| Method | Endpoint | Authentication | Description |
 |---|---|---|---|
-| POST | `/auth/register` | No | Create an account, returns a JWT |
-| POST | `/auth/login` | No | Log in, returns a JWT |
-| GET | `/auth/me` | Yes | Current user's info |
-| POST | `/ingest` | Yes | Upload a PDF. Returns summary, facts, chunk count |
-| POST | `/query` | Yes | Ask a question about a document you own |
-| GET | `/document/{doc_id}` | Yes | Retrieve a document's saved summary/facts |
-| GET | `/health` | No | Server + database connectivity status |
-| GET | `/stats` | No | Operational metrics (request/error counts) |
+| POST | `/auth/register` | No | Register a new account |
+| POST | `/auth/login` | No | Authenticate and receive a JWT |
+| POST | `/auth/logout` | Yes | Revoke the current authentication token |
+| GET | `/auth/me` | Yes | Retrieve current user information |
+| GET | `/` | No | Check API availability |
+| POST | `/ingest` | Yes | Upload and process a PDF |
+| POST | `/query` | Yes | Ask questions about an owned document |
+| POST | `/query/stream` | Yes | Receive streamed answers to document questions |
+| GET | `/document/{doc_id}` | Yes | Retrieve saved document information |
+| DELETE | `/document/{doc_id}` | Yes | Delete an owned document |
+| GET | `/health` | No | Check server and database connectivity |
+| GET | `/stats` | No | Retrieve operational metrics |
 
 ### Example
 
