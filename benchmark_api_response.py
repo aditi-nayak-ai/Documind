@@ -3,7 +3,7 @@ import time
 import statistics
 import requests
 
-BASE_URL = "https://documind-1-7rm6.onrender.com"
+BASE_URL = "https://documind-api-new.onrender.com"
 ENDPOINTS = ["/", "/health", "/stats"]
 
 WARMUP_REQUESTS = 5
@@ -75,7 +75,7 @@ def benchmark_endpoint(endpoint):
 
 
 if __name__ == "__main__":
-    print("DocuMind Singapore DB - Session Benchmark")
+    print("DocuMind API Response-Time Benchmark")
     print("=" * 45)
 
     for endpoint in ENDPOINTS:
