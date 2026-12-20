@@ -5,9 +5,10 @@ database write are real.
 """
  
 import pytest
+from sqlalchemy import text
+
 from app import database, pdf_extraction
 from app.exceptions import QuotaError
-from sqlalchemy import text
 
 # ~31,500 characters -> well over 60 chunks -> at least 3 embedding batches of 20.
 LONG_TEXT = "The quick brown fox jumps over the lazy dog. " * 700

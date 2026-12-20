@@ -7,11 +7,12 @@ import json
 import uuid
 
 import pytest
+from fastapi.testclient import TestClient
+
 from app import database, pdf_extraction
 from app.api import app, chat
 from app.exceptions import QuotaError
 from app.rag_service import failure_flags, normalize_facts
-from fastapi.testclient import TestClient
 
 # ---- normalize_facts -------------------------------------------------------
  

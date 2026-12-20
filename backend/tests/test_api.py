@@ -8,9 +8,10 @@ import io
 import uuid
 
 import pytest
+from fastapi.testclient import TestClient
+
 from app.api import app, chat
 from app.chat_engine import QuotaError
-from fastapi.testclient import TestClient
 
 
 @pytest.fixture

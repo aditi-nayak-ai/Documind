@@ -171,10 +171,11 @@ def test_reportlab_pdf_produces_zero_mid_word_overlap_cuts(chat_engine, monkeypa
     import re
  
     pytest.importorskip("reportlab")
-    from app import pdf_extraction
     from reportlab.lib.pagesizes import letter
     from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer
+
+    from app import pdf_extraction
  
     style = getSampleStyleSheet()
     buffer = io.BytesIO()

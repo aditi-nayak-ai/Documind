@@ -79,6 +79,7 @@ def test_table_extraction_failure_does_not_block_plain_text(monkeypatch):
     primary pypdf extraction path.
     """
     import pdfplumber
+
     from app import pdf_extraction
 
     def boom(*args, **kwargs):
