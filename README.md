@@ -20,6 +20,28 @@ DocuMind is a full-stack Retrieval-Augmented Generation (RAG) application that a
 - **Health Monitoring:** Check API availability and database connectivity.
 - **Operational Metrics:** Retrieve application metrics through the stats endpoint.
 
+## Application Screenshots
+
+### 1. Login
+
+Registered users can securely log in using their credentials.
+
+**DocuMind Login**  <img width="1920" height="1080" alt="Login" src="https://github.com/user-attachments/assets/a2978f3a-e5e1-41ff-a7f8-a051e620a89b" />
+
+### 2. Upload
+
+Upload your login and chat screenshots to showcase the DocuMind authentication and AI chat interface.
+
+**DocuMind Upload** <img width="1339" height="677" alt="Upload A PDF" src="https://github.com/user-attachments/assets/129ae644-58ab-4ac7-8b44-26f281c7d009" />
+
+
+### 3. AI Chat
+
+Upload a screenshot of the AI chat interface showing how users interact with uploaded PDF documents and receive AI-generated answers.
+
+**DocuMind Chat**  <img width="1920" height="1080" alt="CHAT" src="https://github.com/user-attachments/assets/1b3b40d3-a3af-457a-87bf-1f8842404994" />
+
+
 ## How It Works
 
 DocuMind uses a Retrieval-Augmented Generation pipeline to answer questions using the content of uploaded documents.
